@@ -1,0 +1,47 @@
+{
+  "tracks": [
+    {
+      "id": "morning-focus-01",
+      "title": "Soft Light, Open Tabs",
+      "url": "https://example.com/audio/morning-focus-01.mp4",
+      "tags": ["morning", "coding", "developer", "calm"]
+    },
+    {
+      "id": "morning-creative-01",
+      "title": "First Draft",
+      "url": "https://example.com/audio/morning-creative-01.mp4",
+      "tags": ["morning", "writing", "designer"]
+    },
+    {
+      "id": "afternoon-deepwork-01",
+      "title": "Long Table, No Windows",
+      "url": "https://example.com/audio/afternoon-deepwork-01.mp4",
+      "tags": ["afternoon", "coding", "developer", "focus"]
+    },
+    {
+      "id": "afternoon-meetings-01",
+      "title": "Room With Chairs",
+      "url": "https://example.com/audio/afternoon-meetings-01.mp4",
+      "tags": ["afternoon", "meetings", "manager"]
+    },
+    {
+      "id": "evening-wind-down-01",
+      "title": "Last Commit of the Day",
+      "url": "https://example.com/audio/evening-wind-down-01.mp4",
+      "tags": ["evening", "coding", "developer"]
+    },
+    {
+      "id": "night-ambient-01",
+      "title": "Streetlight Hum",
+      "url": "https://example.com/audio/night-ambient-01.mp4",
+      "tags": ["night", "reading"]
+    },
+    {
+      "id": "fallback-neutral-01",
+      "title": "In Between",
+      "url": "https://example.com/audio/fallback-neutral-01.mp4",
+      "tags": ["neutral"],
+      "default": true
+    }
+  ]
+}

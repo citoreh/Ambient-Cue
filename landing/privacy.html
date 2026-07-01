@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ambient Cue — Privacy Policy</title>
+<style>
+:root{
+  --bg:#16140f; --surface:#1e1b14; --surface-2:#262218; --border:#362f21;
+  --text:#f2ecdf; --text-dim:#a89c87; --accent-dawn:#e8a672;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
+  line-height:1.65;
+}
+.wrap{max-width:720px; margin:0 auto; padding:64px 24px 100px;}
+a{color:var(--accent-dawn);}
+h1{font-family:Georgia,"Iowan Old Style",serif; font-size:32px; font-weight:500; margin:0 0 6px;}
+.updated{color:var(--text-dim); font-size:13px; margin:0 0 40px;}
+h2{font-size:17px; margin:36px 0 10px;}
+p, li{color:#d9cdb8; font-size:14.5px;}
+ul{padding-left:20px;}
+.card{background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:20px 22px; margin:16px 0;}
+.back{display:inline-block; margin-bottom:28px; color:var(--text-dim); font-size:13px; text-decoration:none;}
+.back:hover{color:var(--text);}
+table{width:100%; border-collapse:collapse; margin:14px 0; font-size:13.5px;}
+th,td{text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); color:#d9cdb8;}
+th{color:var(--text-dim); font-weight:600;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">← Ambient Cue</a>
+  <h1>Privacy Policy</h1>
+  <p class="updated">Last updated: July 1, 2026</p>
+
+  <p>Ambient Cue is a Chrome extension that plays background music matched to the time of day and, optionally, an activity or job you choose. This policy explains what data the extension touches, why, and where it goes.</p>
+
+  <div class="card">
+    <strong>Short version:</strong> Ambient Cue does not collect, sell, or transmit any personal information to us or to any third party. It stores your preferences locally in your browser and makes network requests only to the catalog URL and track URLs <em>you</em> configure.
+  </div>
+
+  <h2>What Ambient Cue stores</h2>
+  <p>All of the following is stored locally in your browser via the <code>chrome.storage.local</code> API. It never leaves your device except as described in the network requests section below.</p>
+  <table>
+    <thead><tr><th>Data</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td>Catalog URL</td><td>The address of the JSON track catalog you point the extension at.</td></tr>
+      <tr><td>Cached catalog</td><td>The most recently fetched list of tracks and tags, so playback works offline between syncs.</td></tr>
+      <tr><td>Time-of-day ranges</td><td>Your custom hour ranges for morning / afternoon / evening / night.</td></tr>
+      <tr><td>Playback preferences</td><td>Auto/Manual mode, any manual activity/job/time selection, volume, sync interval.</td></tr>
+      <tr><td>Player state</td><td>The currently playing track ID and recent-track history, used to avoid repeats.</td></tr>
+    </tbody>
+  </table>
+  <p>None of this data identifies you personally, and none of it is synced to any account, server, or analytics service operated by us.</p>
+
+  <h2>Network requests the extension makes</h2>
+  <ul>
+    <li><strong>Catalog fetch</strong> — a periodic request to the catalog URL you provide, to check for new or updated tracks.</li>
+    <li><strong>Track playback</strong> — a request to the MP4/M4A URL of whichever track is currently selected, made directly by the browser's audio element.</li>
+  </ul>
+  <p>These requests go directly from your browser to the hosts you've configured (for example, your own website or hosting provider). We do not operate a server that these requests pass through, and we do not see or log them.</p>
+
+  <h2>Permissions and why they're needed</h2>
+  <table>
+    <thead><tr><th>Permission</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td><code>storage</code></td><td>Save your catalog URL, time ranges, and preferences locally.</td></tr>
+      <tr><td><code>alarms</code></td><td>Schedule the periodic catalog re-sync.</td></tr>
+      <tr><td><code>offscreen</code></td><td>Keep an audio element alive in the background so playback continues while the popup is closed.</td></tr>
+      <tr><td>Host permissions</td><td>Needed to fetch your catalog JSON and stream track files, since these can be hosted on any domain you choose.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>What Ambient Cue does not do</h2>
+  <ul>
+    <li>It does not read, collect, or transmit your browsing history, page content, or activity on other websites.</li>
+    <li>It does not include analytics, trackers, or advertising SDKs.</li>
+    <li>It does not require or support any account, sign-in, or profile.</li>
+    <li>It does not sell or share data with third parties — there is no data to sell, and no third party involved besides whichever host serves your catalog and track files.</li>
+  </ul>
+
+  <h2>Data deletion</h2>
+  <p>Uninstalling the extension removes all locally stored data. You can also clear it at any time via <code>chrome://extensions</code> → Ambient Cue → Remove, or by clearing the extension's storage from Chrome's site data settings.</p>
+
+  <h2>Changes to this policy</h2>
+  <p>If Ambient Cue's data practices change — for example, if a future version adds a new permission — this page will be updated and the "Last updated" date above will change accordingly.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about this policy can be sent to the contact address listed on the Chrome Web Store listing for Ambient Cue.</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Ambient Cue — Time-Based Music Player",
+  "version": "1.0.0",
+  "description": "Background music that shifts with the time of day, your activity, and your job — pulled from a catalog you host and update.",
+  "permissions": ["storage", "alarms", "offscreen"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Ambient Cue",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

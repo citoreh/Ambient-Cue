@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Ambient Cue — Settings</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="page-header">
+      <h1>Ambient Cue</h1>
+      <p class="subtitle">Library &amp; preferences</p>
+    </header>
+
+    <section class="card">
+      <h2>Track catalog</h2>
+      <p class="hint">A JSON file you host, listing your MP4 track URLs with tags. Update the file whenever you add tracks — the extension re-syncs on the interval below.</p>
+      <div class="row">
+        <input id="catalogUrl" type="url" placeholder="https://your-host.example.com/catalog.json" />
+        <button id="saveCatalogUrl" class="btn primary">Save &amp; sync</button>
+      </div>
+      <div class="row">
+        <span id="catalogStatus" class="status-text">Not connected</span>
+        <button id="refreshNow" class="btn ghost">Sync now</button>
+      </div>
+      <details class="schema">
+        <summary>Expected JSON shape</summary>
+        <pre>{
+  "tracks": [
+    {
+      "id": "morning-01",
+      "title": "Track title",
+      "url": "https://.../track.mp4",
+      "tags": ["morning", "coding", "developer"],
+      "default": false
+    }
+  ]
+}</pre>
+        <p class="hint">Tags are matched against time-of-day, and whatever you set as Activity / Job in the popup. A track with <code>"default": true</code> plays as a fallback if nothing matches.</p>
+      </details>
+    </section>
+
+    <section class="card">
+      <h2>Time-of-day ranges</h2>
+      <p class="hint">Hours are on a 24h clock. A bucket can wrap past midnight (e.g. night 21 → 5).</p>
+      <div id="rangeRows" class="range-rows"></div>
+      <button id="saveRanges" class="btn primary">Save ranges</button>
+    </section>
+
+    <section class="card">
+      <h2>Sync interval</h2>
+      <div class="row">
+        <label class="inline-label">
+          Re-check the catalog every
+          <input id="refreshInterval" type="number" min="5" step="5" style="width:64px" />
+          minutes
+        </label>
+        <button id="saveInterval" class="btn primary">Save</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Library preview</h2>
+      <p class="hint">Read-only. Edit tracks in your hosted JSON file, then sync.</p>
+      <table class="track-table">
+        <thead><tr><th>Title</th><th>Tags</th><th>Source</th></tr></thead>
+        <tbody id="trackTableBody"></tbody>
+      </table>
+    </section>
+  </div>
+
+  <script src="common.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

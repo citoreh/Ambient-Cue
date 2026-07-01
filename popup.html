@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+
+    <header class="header">
+      <span class="wordmark">Ambient Cue</span>
+      <button id="openOptions" class="icon-btn" title="Manage library & preferences" aria-label="Open settings">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6">
+          <circle cx="12" cy="12" r="3.2"/>
+          <path d="M19.4 13.2a1.7 1.7 0 0 0 .34 1.87l.06.06a2.06 2.06 0 1 1-2.92 2.92l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56v.17a2.06 2.06 0 1 1-4.12 0v-.09a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2.06 2.06 0 1 1-2.92-2.92l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.03h-.17a2.06 2.06 0 1 1 0-4.12h.09a1.7 1.7 0 0 0 1.56-1.11 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2.06 2.06 0 1 1 2.92-2.92l.06.06a1.7 1.7 0 0 0 1.87.34h.08a1.7 1.7 0 0 0 1.03-1.56v-.17a2.06 2.06 0 1 1 4.12 0v.09a1.7 1.7 0 0 0 1.03 1.56h.08a1.7 1.7 0 0 0 1.87-.34l.06-.06a2.06 2.06 0 1 1 2.92 2.92l-.06.06a1.7 1.7 0 0 0-.34 1.87v.08a1.7 1.7 0 0 0 1.56 1.03h.17a2.06 2.06 0 1 1 0 4.12h-.09a1.7 1.7 0 0 0-1.56 1.03z"/>
+        </svg>
+      </button>
+    </header>
+
+    <div class="arc-wrap">
+      <svg id="dayArc" viewBox="0 0 200 200"></svg>
+      <div class="arc-center">
+        <span id="clockTime" class="clock-time">--:--</span>
+        <span id="clockBucket" class="clock-bucket">—</span>
+      </div>
+    </div>
+
+    <section class="now-playing">
+      <p class="eyebrow">Now playing</p>
+      <h1 id="trackTitle" class="track-title">Nothing yet</h1>
+      <div id="trackTags" class="tag-row"></div>
+    </section>
+
+    <div class="transport">
+      <button id="playPause" class="transport-btn primary" aria-label="Play or pause">
+        <svg id="iconPlay" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        <svg id="iconPause" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" style="display:none"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+      </button>
+      <button id="skip" class="transport-btn" aria-label="Skip to another matching track">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M5 5v14l9-7-9-7zM16 5v14h2V5h-2z"/></svg>
+      </button>
+      <div class="volume">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M4 9v6h4l5 5V4L8 9H4z"/></svg>
+        <input id="volume" type="range" min="0" max="1" step="0.01" />
+      </div>
+    </div>
+
+    <section class="mode-block">
+      <div class="segmented" id="modeToggle">
+        <button data-mode="auto" class="seg-btn active">Auto</button>
+        <button data-mode="manual" class="seg-btn">Manual</button>
+      </div>
+
+      <div id="manualPanel" class="manual-panel" hidden>
+        <label class="field">
+          <span>Time of day</span>
+          <select id="selTime"><option value="">Auto</option></select>
+        </label>
+        <label class="field">
+          <span>Activity</span>
+          <select id="selActivity"><option value="">Any</option></select>
+        </label>
+        <label class="field">
+          <span>Job</span>
+          <select id="selJob"><option value="">Any</option></select>
+        </label>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span id="catalogStatus" class="catalog-status">No library connected</span>
+      <button id="manageLink" class="link-btn">Manage library</button>
+    </footer>
+
+  </div>
+
+  <script src="common.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
